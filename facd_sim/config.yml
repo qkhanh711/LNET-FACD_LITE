@@ -1,0 +1,105 @@
+run:
+  output_dir: experiment_runs
+  suite_name: full_lnet
+  parallel_workers: 4
+  overwrite: true
+  random_seed_base: 20260606
+
+workload:
+  agents: 200
+  objects: 500
+  stores: 20
+  relays: 10
+  active_objects_poisson: 20
+  active_objects_clip: [5, 40]
+  popularity_alpha: 0.8
+  query_rate_range: [0.0166666667, 0.2]
+  mutation_rate_range: [0.0016666667, 0.1]
+  object_size_kb_lognormal_median: 64.0
+  object_size_lognormal_sigma: 1.0
+  object_size_kb_clip: [4.0, 2048.0]
+  kappa_range: [0.05, 1.0]
+  workflow_expected_out_degree: 3.0
+  workflow_weight_range: [0.05, 0.25]
+  workflow_weight_power: 1.0
+  normalize_workflow_weights: true
+  workflow_object_correlation: 0.0
+  workflow_critical_object_fraction: 0.0
+  workflow_critical_object_mode: midtail
+  workflow_criticality_power: 1.0
+  workflow_query_weight_power: 0.0
+  workflow_query_multiplier_clip: [0.25, 4.0]
+  relay_memory_fraction: 0.05
+  refresh_cap_multiplier: 10.0
+  store_budget_factor: 1.2
+  link_capacity_factor: 1.25
+  link_capacity_jitter: [0.8, 1.2]
+  scoring_horizon_seconds: 3600.0
+
+solver:
+  facd_iterations: 6
+  menu_refresh_period: 3
+  beta_grid: [0.0001, 0.0003162278, 0.001, 0.0031622777, 0.01, 0.0316227766, 0.1, 0.316227766, 1.0, 3.16227766, 10.0, 31.6227766, 100.0, 316.227766, 1000.0]
+  target_error: 0.05
+  waterfill_bisection_steps: 32
+  menu_preview_waterfill: false
+  menu_preview_bisection_steps: 24
+  initial_preview_waterfill: false
+  waterfill_shadow_local_demand: false
+  waterfill_shadow_cheaper_only: true
+  min_theta: 1.0e-12
+  repair_store_budget: true
+
+experiments:
+  seeds: [17, 42, 137, 211, 307, 401, 503, 601, 701, 809, 907, 1009, 1103, 1213, 1301, 1409, 1511, 1601, 1709, 1801]
+  figure1:
+    mu_values: [0.0016666667, 0.0166666667, 0.1]
+    u_over_mu_values: [0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0, 20.0, 50.0]
+    kappa_values: [0.05, 0.2, 1.0]
+    query_epochs_per_point: 1000000
+    chunk_size: 200000
+    waterfill_grid_points: 20001
+  figure2:
+    methods: [always_fresh, round_broadcast, lfu_ttl, lfu_periodic, age_only_wf, popmenu_wf, facd_lite]
+  figure3:
+    methods: [facd_lite, facd_no_dag, facd_no_wf, randommenu_wf, popmenu_wf, no_relay, greedy_menu_static_u]
+  figure3b:
+    enabled: true
+    methods: [facd_lite, facd_no_dag, popmenu_wf]
+    workflow_object_correlation: [0.0, 0.4, 0.8, 1.0]
+    workload_overrides:
+      workflow_expected_out_degree: 4.0
+      workflow_weight_range: [0.10, 0.60]
+      workflow_weight_power: 2.0
+      workflow_critical_object_fraction: 0.06
+      workflow_critical_object_mode: tail_uniform
+      workflow_criticality_power: 0.55
+      workflow_query_weight_power: -0.65
+      workflow_query_multiplier_clip: [0.20, 3.0]
+  figure4:
+    agents: [25, 50, 100, 200, 400, 800, 1000]
+    popularity_alpha: [0.6, 0.8, 1.0]
+    methods: [always_fresh, lfu_ttl, lfu_periodic, age_only_wf, popmenu_wf, facd_lite]
+  figure5:
+    enabled: false
+    burst_multipliers: [2.0, 5.0, 10.0]
+    price_delays: [0, 1, 3, 5]
+    damping_values: [0.25, 0.5, 1.0]
+    rounds: 40
+    burst_every_rounds: 10
+    burst_duration_rounds: 3
+    burst_fraction: 0.1
+
+baselines:
+  round_broadcast:
+    round_seconds: [10.0, 30.0, 60.0, 120.0]
+  lfu_ttl:
+    tau_values: [0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]
+  lfu_periodic:
+    xi_values: [0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]
+  facd_no_wf:
+    xi_values: [0.1, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]
+
+plotting:
+  dpi: 180
+  format: png

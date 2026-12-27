@@ -1,0 +1,8 @@
+{
+  "url": "https://archive.ics.uci.edu/static/public/360/air+quality.zip",
+  "dataset_page": "https://archive.ics.uci.edu/dataset/360/air+quality",
+  "doi": "10.24432/C59K5F",
+  "archive_sha256": "d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a",
+  "description": "Measured hourly air-quality readings; application pipeline constructed for this revision, not an observed LLM-agent trace.",
+  "primary_source_verified": "Official UCI dataset page inspected 2026-10-23: hourly sensor observations and certified analyzer reference concentrations; -200 marks missing data. Parsed CSV has 9357 dated rows, distinct from nominal page count 9358."
+}

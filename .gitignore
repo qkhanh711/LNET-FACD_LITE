@@ -1,0 +1,40 @@
+# Generated figures, numerical results and temporary experiment workspaces
+/results/
+
+# Outputs from running the legacy simulation directly
+/facd_sim/experiment_runs/
+/facd_sim/experiment_workspace/
+/facd_sim/round2_fig3/raw/
+
+# Python environments, caches and test artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
+
+# Compiled solver and build artifacts
+*.so
+*.o
+*.a
+*.egg-info/
+build/
+dist/
+
+# Local settings and logs
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+*.swp
+
+# Keep the measured inputs needed for offline runs
+!/facd_sim/reviewer_revision/data/AirQualityUCI.csv
+!/facd_sim/0_revision_round2/experiments/bike.zip
